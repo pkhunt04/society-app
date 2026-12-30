@@ -1,0 +1,95 @@
+"use client";
+
+import Link from "next/link";
+import { useState } from "react";
+import { ArrowRightLeft, LayoutDashboard, Menu, X } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { LogoutButton } from "@/features/auth/logout-button";
+
+type AdminShellProps = {
+  fullName: string;
+  canSwitchToMember: boolean;
+  children: React.ReactNode;
+};
+
+export function AdminShell({
+  fullName,
+  canSwitchToMember,
+  children,
+}: AdminShellProps) {
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  const navLinks = (
+    <nav className="flex flex-col gap-1">
+      <Link
+        href="/admin"
+        onClick={() => setMenuOpen(false)}
+        className="flex items-center gap-2 rounded-md bg-muted px-3 py-2 text-sm font-medium text-foreground"
+      >
+        <LayoutDashboard className="size-4" />
+        Dashboard
+      </Link>
+
+      {canSwitchToMember ? (
+        <Link
+          href="/member"
+          onClick={() => setMenuOpen(false)}
+          className="flex items-center gap-2 rounded-md px-3 py-2 text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground"
+        >
+          <ArrowRightLeft className="size-4" />
+          Member view
+        </Link>
+      ) : null}
+    </nav>
+  );
+
+  return (
+    <div className="flex min-h-screen flex-1 bg-background text-foreground">
+      {/* Desktop sidebar */}
+      <aside className="hidden w-64 shrink-0 flex-col border-r border-border bg-card p-4 md:flex">
+        <div className="mb-6">
+          <p className="text-base font-semibold">Society Admin</p>
+          <p className="truncate text-xs text-muted-foreground">{fullName}</p>
+        </div>
+
+        <div className="flex-1">{navLinks}</div>
+
+        <div className="border-t border-border pt-4">
+          <LogoutButton className="w-full justify-start" variant="ghost" />
+        </div>
+      </aside>
+
+      {/* Main area */}
+      <div className="flex min-w-0 flex-1 flex-col">
+        {/* Mobile header */}
+        <header className="flex items-center justify-between border-b border-border bg-card px-4 py-3 md:hidden">
+          <div className="min-w-0">
+            <p className="truncate text-sm font-semibold">Society Admin</p>
+            <p className="truncate text-xs text-muted-foreground">{fullName}</p>
+          </div>
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon"
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            onClick={() => setMenuOpen((prev) => !prev)}
+          >
+            {menuOpen ? <X className="size-5" /> : <Menu className="size-5" />}
+          </Button>
+        </header>
+
+        {/* Mobile drawer menu */}
+        {menuOpen ? (
+          <div className="border-b border-border bg-card px-4 py-3 md:hidden">
+            {navLinks}
+            <div className="mt-3 border-t border-border pt-3">
+              <LogoutButton className="w-full justify-start" variant="ghost" />
+            </div>
+          </div>
+        ) : null}
+
+        <main className="flex-1 p-4 sm:p-6">{children}</main>
+      </div>
+    </div>
+  );
+}
