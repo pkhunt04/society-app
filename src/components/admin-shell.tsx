@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { ArrowRightLeft, LayoutDashboard, Menu, X } from "lucide-react";
+import { ArrowRightLeft, Building2, LayoutDashboard, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { LogoutButton } from "@/features/auth/logout-button";
 
@@ -17,24 +18,44 @@ export function AdminShell({
   canSwitchToMember,
   children,
 }: AdminShellProps) {
+  const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
+
+  const isDashboard = pathname === "/admin";
+  const isFlats = pathname.startsWith("/admin/flats");
+
+  const linkClass = (active: boolean) =>
+    `flex items-center gap-2 rounded-md px-3 py-2 text-sm font-medium ${
+      active
+        ? "bg-muted text-foreground"
+        : "text-muted-foreground hover:bg-muted hover:text-foreground"
+    }`;
 
   const navLinks = (
     <nav className="flex flex-col gap-1">
       <Link
         href="/admin"
         onClick={() => setMenuOpen(false)}
-        className="flex items-center gap-2 rounded-md bg-muted px-3 py-2 text-sm font-medium text-foreground"
+        className={linkClass(isDashboard)}
       >
         <LayoutDashboard className="size-4" />
         Dashboard
+      </Link>
+
+      <Link
+        href="/admin/flats"
+        onClick={() => setMenuOpen(false)}
+        className={linkClass(isFlats)}
+      >
+        <Building2 className="size-4" />
+        Flats
       </Link>
 
       {canSwitchToMember ? (
         <Link
           href="/member"
           onClick={() => setMenuOpen(false)}
-          className="flex items-center gap-2 rounded-md px-3 py-2 text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground"
+          className={linkClass(false)}
         >
           <ArrowRightLeft className="size-4" />
           Member view
