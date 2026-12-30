@@ -3,7 +3,16 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { ArrowRightLeft, Building2, LayoutDashboard, Menu, X } from "lucide-react";
+import {
+  ArrowRightLeft,
+  Building2,
+  CalendarCheck,
+  CreditCard,
+  LayoutDashboard,
+  Menu,
+  Settings,
+  X,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { LogoutButton } from "@/features/auth/logout-button";
 
@@ -21,9 +30,6 @@ export function AdminShell({
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
 
-  const isDashboard = pathname === "/admin";
-  const isFlats = pathname.startsWith("/admin/flats");
-
   const linkClass = (active: boolean) =>
     `flex items-center gap-2 rounded-md px-3 py-2 text-sm font-medium ${
       active
@@ -36,7 +42,7 @@ export function AdminShell({
       <Link
         href="/admin"
         onClick={() => setMenuOpen(false)}
-        className={linkClass(isDashboard)}
+        className={linkClass(pathname === "/admin")}
       >
         <LayoutDashboard className="size-4" />
         Dashboard
@@ -45,10 +51,37 @@ export function AdminShell({
       <Link
         href="/admin/flats"
         onClick={() => setMenuOpen(false)}
-        className={linkClass(isFlats)}
+        className={linkClass(pathname.startsWith("/admin/flats"))}
       >
         <Building2 className="size-4" />
         Flats
+      </Link>
+
+      <Link
+        href="/admin/charges"
+        onClick={() => setMenuOpen(false)}
+        className={linkClass(pathname.startsWith("/admin/charges"))}
+      >
+        <CalendarCheck className="size-4" />
+        Charges
+      </Link>
+
+      <Link
+        href="/admin/payments"
+        onClick={() => setMenuOpen(false)}
+        className={linkClass(pathname.startsWith("/admin/payments"))}
+      >
+        <CreditCard className="size-4" />
+        Payments
+      </Link>
+
+      <Link
+        href="/admin/settings"
+        onClick={() => setMenuOpen(false)}
+        className={linkClass(pathname.startsWith("/admin/settings"))}
+      >
+        <Settings className="size-4" />
+        Settings
       </Link>
 
       {canSwitchToMember ? (
@@ -67,7 +100,7 @@ export function AdminShell({
   return (
     <div className="flex min-h-screen flex-1 bg-background text-foreground">
       {/* Desktop sidebar */}
-      <aside className="hidden w-64 shrink-0 flex-col border-r border-border bg-card p-4 md:flex">
+      <aside className="hidden w-64 shrink-0 flex-col border-r border-border bg-card p-4 md:flex print:hidden">
         <div className="mb-6">
           <p className="text-base font-semibold">Society Admin</p>
           <p className="truncate text-xs text-muted-foreground">{fullName}</p>
@@ -83,7 +116,7 @@ export function AdminShell({
       {/* Main area */}
       <div className="flex min-w-0 flex-1 flex-col">
         {/* Mobile header */}
-        <header className="flex items-center justify-between border-b border-border bg-card px-4 py-3 md:hidden">
+        <header className="flex items-center justify-between border-b border-border bg-card px-4 py-3 md:hidden print:hidden">
           <div className="min-w-0">
             <p className="truncate text-sm font-semibold">Society Admin</p>
             <p className="truncate text-xs text-muted-foreground">{fullName}</p>
@@ -101,7 +134,7 @@ export function AdminShell({
 
         {/* Mobile drawer menu */}
         {menuOpen ? (
-          <div className="border-b border-border bg-card px-4 py-3 md:hidden">
+          <div className="border-b border-border bg-card px-4 py-3 md:hidden print:hidden">
             {navLinks}
             <div className="mt-3 border-t border-border pt-3">
               <LogoutButton className="w-full justify-start" variant="ghost" />
@@ -109,7 +142,7 @@ export function AdminShell({
           </div>
         ) : null}
 
-        <main className="flex-1 p-4 sm:p-6">{children}</main>
+        <main className="flex-1 p-4 sm:p-6 print:p-0">{children}</main>
       </div>
     </div>
   );
