@@ -1,5 +1,8 @@
+"use client";
+
 import Link from "next/link";
-import { ArrowRightLeft, Home } from "lucide-react";
+import { usePathname } from "next/navigation";
+import { ArrowRightLeft, Home, Receipt } from "lucide-react";
 import { LogoutButton } from "@/features/auth/logout-button";
 
 type MemberShellProps = {
@@ -15,6 +18,13 @@ export function MemberShell({
   isAdmin,
   children,
 }: MemberShellProps) {
+  const pathname = usePathname();
+
+  const tabClass = (active: boolean) =>
+    `flex flex-1 flex-col items-center gap-1 rounded-md px-3 py-1.5 text-xs font-medium ${
+      active ? "text-foreground" : "text-muted-foreground hover:text-foreground"
+    }`;
+
   return (
     <div className="flex min-h-screen flex-1 flex-col bg-background text-foreground">
       <header className="flex items-center justify-between border-b border-border bg-card px-4 py-3">
@@ -35,19 +45,21 @@ export function MemberShell({
         className="fixed inset-x-0 bottom-0 z-10 border-t border-border bg-card px-4 py-2"
       >
         <div className="mx-auto flex max-w-md items-center justify-around gap-2">
-          <Link
-            href="/member"
-            className="flex flex-1 flex-col items-center gap-1 rounded-md px-3 py-1.5 text-xs font-medium text-foreground"
-          >
+          <Link href="/member" className={tabClass(pathname === "/member")}>
             <Home className="size-4" />
             Home
           </Link>
 
+          <Link
+            href="/member/expenses"
+            className={tabClass(pathname.startsWith("/member/expenses"))}
+          >
+            <Receipt className="size-4" />
+            Expenses
+          </Link>
+
           {isAdmin ? (
-            <Link
-              href="/admin"
-              className="flex flex-1 flex-col items-center gap-1 rounded-md px-3 py-1.5 text-xs font-medium text-muted-foreground hover:text-foreground"
-            >
+            <Link href="/admin" className={tabClass(false)}>
               <ArrowRightLeft className="size-4" />
               Admin view
             </Link>

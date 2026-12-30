@@ -10,7 +10,9 @@ import {
   CreditCard,
   LayoutDashboard,
   Menu,
+  Receipt,
   Settings,
+  Wallet,
   X,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -73,6 +75,24 @@ export function AdminShell({
       >
         <CreditCard className="size-4" />
         Payments
+      </Link>
+
+      <Link
+        href="/admin/expenses"
+        onClick={() => setMenuOpen(false)}
+        className={linkClass(pathname.startsWith("/admin/expenses"))}
+      >
+        <Receipt className="size-4" />
+        Expenses
+      </Link>
+
+      <Link
+        href="/admin/other-income"
+        onClick={() => setMenuOpen(false)}
+        className={linkClass(pathname.startsWith("/admin/other-income"))}
+      >
+        <Wallet className="size-4" />
+        Other income
       </Link>
 
       <Link
