@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "node --test tests/flats-residents.test.mjs tests/payments-logic.test.mjs tests/expenses-income.test.mjs tests/dashboards.test.mjs"
+    "test": "node --test tests/flats-residents.test.mjs tests/payments-logic.test.mjs tests/expenses-income.test.mjs tests/dashboards.test.mjs tests/reports-closing.test.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",

@@ -9,7 +9,9 @@ import {
   Building2,
   CalendarCheck,
   CreditCard,
+  FileBarChart,
   LayoutDashboard,
+  Lock,
   Menu,
   Receipt,
   Settings,
@@ -103,6 +105,24 @@ export function AdminShell({
       >
         <ArrowLeftRight className="size-4" />
         Transfers
+      </Link>
+
+      <Link
+        href="/admin/reports"
+        onClick={() => setMenuOpen(false)}
+        className={linkClass(pathname.startsWith("/admin/reports"))}
+      >
+        <FileBarChart className="size-4" />
+        Reports
+      </Link>
+
+      <Link
+        href="/admin/closing"
+        onClick={() => setMenuOpen(false)}
+        className={linkClass(pathname.startsWith("/admin/closing"))}
+      >
+        <Lock className="size-4" />
+        Month closing
       </Link>
 
       <Link

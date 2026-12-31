@@ -6,6 +6,7 @@ import {
   ArrowRightLeft,
   BarChart3,
   CreditCard,
+  FileBarChart,
   Home,
   Receipt,
 } from "lucide-react";
@@ -80,6 +81,14 @@ export function MemberShell({
           >
             <Receipt className="size-4" />
             Expenses
+          </Link>
+
+          <Link
+            href="/member/reports"
+            className={tabClass(pathname.startsWith("/member/reports"))}
+          >
+            <FileBarChart className="size-4" />
+            Reports
           </Link>
 
           {isAdmin ? (
