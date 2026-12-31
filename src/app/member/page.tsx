@@ -5,6 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { MonthSelector } from "@/features/dashboard/month-selector";
 import { getMemberHomeSummary } from "@/features/dashboard/queries";
 import { normalizeMonthParam } from "@/features/expenses/validation";
+import { getPublishedAnnouncements } from "@/features/notifications/queries";
 import { requireMemberAccess } from "@/lib/auth/session";
 import { formatInr } from "@/lib/money";
 
@@ -39,7 +40,10 @@ async function MemberHomeContent({ searchParams }: Props) {
   const selectedMonth =
     normalizeMonthParam(params.month ?? "") ?? getCurrentMonthKolkata();
 
-  const summary = await getMemberHomeSummary(selectedMonth);
+  const [summary, announcements] = await Promise.all([
+    getMemberHomeSummary(selectedMonth),
+    getPublishedAnnouncements(),
+  ]);
   if (!summary) {
     return (
       <div className="mx-auto max-w-2xl rounded-md border border-destructive/30 bg-destructive/10 px-4 py-3 text-sm text-destructive">
@@ -123,6 +127,38 @@ async function MemberHomeContent({ searchParams }: Props) {
                 </div>
               </div>
             </>
+          )}
+        </CardContent>
+      </Card>
+
+      {/* Published announcements */}
+      <Card>
+        <CardHeader>
+          <CardTitle>Announcements</CardTitle>
+        </CardHeader>
+        <CardContent>
+          {announcements.length === 0 ? (
+            <p className="text-sm text-muted-foreground">
+              No announcements right now.
+            </p>
+          ) : (
+            <div className="divide-y divide-border text-sm">
+              {announcements.map((a) => (
+                <div key={a.id} className="space-y-1 py-3 first:pt-0 last:pb-0">
+                  <p className="font-semibold">{a.title}</p>
+                  <p className="whitespace-pre-line text-muted-foreground">
+                    {a.body}
+                  </p>
+                  {a.publishedAt ? (
+                    <p className="text-xs text-muted-foreground">
+                      {new Date(a.publishedAt).toLocaleString("en-IN", {
+                        timeZone: "Asia/Kolkata",
+                      })}
+                    </p>
+                  ) : null}
+                </div>
+              ))}
+            </div>
           )}
         </CardContent>
       </Card>

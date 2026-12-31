@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import {
   ArrowRightLeft,
   BarChart3,
+  Bell,
   CreditCard,
   FileBarChart,
   Home,
@@ -16,6 +17,7 @@ type MemberShellProps = {
   fullName: string;
   flatNumber: string | null;
   isAdmin: boolean;
+  unreadCount: number;
   children: React.ReactNode;
 };
 
@@ -23,6 +25,7 @@ export function MemberShell({
   fullName,
   flatNumber,
   isAdmin,
+  unreadCount,
   children,
 }: MemberShellProps) {
   const pathname = usePathname();
@@ -41,7 +44,21 @@ export function MemberShell({
           </p>
           <p className="truncate text-xs text-muted-foreground">{fullName}</p>
         </div>
-        <LogoutButton variant="ghost" />
+        <div className="flex items-center gap-1">
+          <Link
+            href="/member/notifications"
+            aria-label="Notifications"
+            className="relative inline-flex size-9 items-center justify-center rounded-md hover:bg-muted"
+          >
+            <Bell className="size-5" />
+            {unreadCount > 0 ? (
+              <span className="absolute top-1 right-1 flex min-w-4 items-center justify-center rounded-full bg-primary px-1 text-[10px] font-semibold text-primary-foreground">
+                {unreadCount > 99 ? "99+" : unreadCount}
+              </span>
+            ) : null}
+          </Link>
+          <LogoutButton variant="ghost" />
+        </div>
       </header>
 
       <main className="flex-1 p-4 pb-24 sm:p-6 sm:pb-24 print:p-0">

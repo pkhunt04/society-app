@@ -1,14 +1,17 @@
 import { Suspense } from "react";
 import { AdminShell } from "@/components/admin-shell";
+import { getUnreadNotificationCount } from "@/features/notifications/queries";
 import { requireAdmin } from "@/lib/auth/session";
 
 async function AdminLayoutGuard({ children }: { children: React.ReactNode }) {
   const auth = await requireAdmin();
+  const unreadCount = await getUnreadNotificationCount();
 
   return (
     <AdminShell
       fullName={auth.fullName}
       canSwitchToMember={auth.isCurrentResident}
+      unreadCount={unreadCount}
     >
       {children}
     </AdminShell>

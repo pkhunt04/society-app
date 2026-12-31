@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import { MemberShell } from "@/components/member-shell";
+import { getUnreadNotificationCount } from "@/features/notifications/queries";
 import { requireMemberAccess } from "@/lib/auth/session";
 
 async function MemberLayoutGuard({
@@ -8,12 +9,14 @@ async function MemberLayoutGuard({
   children: React.ReactNode;
 }) {
   const auth = await requireMemberAccess();
+  const unreadCount = await getUnreadNotificationCount();
 
   return (
     <MemberShell
       fullName={auth.fullName}
       flatNumber={auth.currentFlatNumber}
       isAdmin={auth.role === "admin"}
+      unreadCount={unreadCount}
     >
       {children}
     </MemberShell>

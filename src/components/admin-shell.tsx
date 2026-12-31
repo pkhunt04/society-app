@@ -6,12 +6,14 @@ import { useState } from "react";
 import {
   ArrowLeftRight,
   ArrowRightLeft,
+  Bell,
   Building2,
   CalendarCheck,
   CreditCard,
   FileBarChart,
   LayoutDashboard,
   Lock,
+  Megaphone,
   Menu,
   Receipt,
   Settings,
@@ -24,12 +26,14 @@ import { LogoutButton } from "@/features/auth/logout-button";
 type AdminShellProps = {
   fullName: string;
   canSwitchToMember: boolean;
+  unreadCount: number;
   children: React.ReactNode;
 };
 
 export function AdminShell({
   fullName,
   canSwitchToMember,
+  unreadCount,
   children,
 }: AdminShellProps) {
   const pathname = usePathname();
@@ -126,6 +130,29 @@ export function AdminShell({
       </Link>
 
       <Link
+        href="/admin/announcements"
+        onClick={() => setMenuOpen(false)}
+        className={linkClass(pathname.startsWith("/admin/announcements"))}
+      >
+        <Megaphone className="size-4" />
+        Announcements
+      </Link>
+
+      <Link
+        href="/admin/notifications"
+        onClick={() => setMenuOpen(false)}
+        className={linkClass(pathname.startsWith("/admin/notifications"))}
+      >
+        <Bell className="size-4" />
+        <span className="flex-1">Notifications</span>
+        {unreadCount > 0 ? (
+          <span className="rounded-full bg-primary px-2 py-0.5 text-[11px] font-semibold text-primary-foreground">
+            {unreadCount}
+          </span>
+        ) : null}
+      </Link>
+
+      <Link
         href="/admin/settings"
         onClick={() => setMenuOpen(false)}
         className={linkClass(pathname.startsWith("/admin/settings"))}
@@ -171,15 +198,29 @@ export function AdminShell({
             <p className="truncate text-sm font-semibold">Society Admin</p>
             <p className="truncate text-xs text-muted-foreground">{fullName}</p>
           </div>
-          <Button
-            type="button"
-            variant="ghost"
-            size="icon"
-            aria-label={menuOpen ? "Close menu" : "Open menu"}
-            onClick={() => setMenuOpen((prev) => !prev)}
-          >
-            {menuOpen ? <X className="size-5" /> : <Menu className="size-5" />}
-          </Button>
+          <div className="flex items-center gap-1">
+            <Link
+              href="/admin/notifications"
+              aria-label="Notifications"
+              className="relative inline-flex size-9 items-center justify-center rounded-md hover:bg-muted"
+            >
+              <Bell className="size-5" />
+              {unreadCount > 0 ? (
+                <span className="absolute top-1 right-1 flex min-w-4 items-center justify-center rounded-full bg-primary px-1 text-[10px] font-semibold text-primary-foreground">
+                  {unreadCount > 99 ? "99+" : unreadCount}
+                </span>
+              ) : null}
+            </Link>
+            <Button
+              type="button"
+              variant="ghost"
+              size="icon"
+              aria-label={menuOpen ? "Close menu" : "Open menu"}
+              onClick={() => setMenuOpen((prev) => !prev)}
+            >
+              {menuOpen ? <X className="size-5" /> : <Menu className="size-5" />}
+            </Button>
+          </div>
         </header>
 
         {/* Mobile drawer menu */}

@@ -9,6 +9,7 @@ export type SocietySettingsData = {
   openingCash: string;
   openingBank: string;
   openingDate: string;
+  notificationsEnabled: boolean;
 };
 
 export type MonthSummaryRow = {
@@ -60,7 +61,7 @@ export async function getSocietySettings(): Promise<SocietySettingsData | null> 
   const supabase = await createClient();
   const { data } = await supabase
     .from("society_settings")
-    .select("name, due_day, opening_cash, opening_bank, opening_date")
+    .select("name, due_day, opening_cash, opening_bank, opening_date, notifications_enabled")
     .eq("id", 1)
     .maybeSingle();
 
@@ -72,6 +73,7 @@ export async function getSocietySettings(): Promise<SocietySettingsData | null> 
     openingCash: String(data.opening_cash),
     openingBank: String(data.opening_bank),
     openingDate: String(data.opening_date),
+    notificationsEnabled: Boolean(data.notifications_enabled),
   };
 }
 

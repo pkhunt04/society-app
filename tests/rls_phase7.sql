@@ -1,6 +1,5 @@
 -- Phase 7 real Postgres tests: month closing locks, immutable snapshots, linked reversals, and reports.
 -- Runs inside a transaction and always ends with ROLLBACK.
-
 begin;
 
 do $$

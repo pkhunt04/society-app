@@ -106,6 +106,23 @@ export function SettingsForm({
             </div>
           </div>
 
+          <label className="flex items-start gap-3 rounded-md border border-border bg-muted/40 p-3 text-sm">
+            <input
+              type="checkbox"
+              name="notificationsEnabled"
+              defaultChecked={settings?.notificationsEnabled ?? false}
+              disabled={isPending}
+              className="mt-0.5 size-4 accent-primary"
+            />
+            <span>
+              <span className="font-medium">Send notifications</span>
+              <span className="block text-xs text-muted-foreground">
+                Off by default so entering old register data sends nothing.
+                Skipped events are never sent later.
+              </span>
+            </span>
+          </label>
+
           {state.ok && state.message ? (
             <p
               role="status"

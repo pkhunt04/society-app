@@ -52,6 +52,8 @@ export async function saveSocietySettingsAction(
 
   if (!validated.ok) return { ok: false, error: validated.error };
 
+  const notificationsEnabled = formData.get("notificationsEnabled") === "on";
+
   const supabase = await createClient();
   const { error } = await supabase.from("society_settings").upsert({
     id: 1,
@@ -60,6 +62,7 @@ export async function saveSocietySettingsAction(
     opening_cash: validated.data.openingCash,
     opening_bank: validated.data.openingBank,
     opening_date: validated.data.openingDate,
+    notifications_enabled: notificationsEnabled,
   });
 
   if (error) {
