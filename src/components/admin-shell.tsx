@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import {
+  ArrowLeftRight,
   ArrowRightLeft,
   Building2,
   CalendarCheck,
@@ -93,6 +94,15 @@ export function AdminShell({
       >
         <Wallet className="size-4" />
         Other income
+      </Link>
+
+      <Link
+        href="/admin/transfers"
+        onClick={() => setMenuOpen(false)}
+        className={linkClass(pathname.startsWith("/admin/transfers"))}
+      >
+        <ArrowLeftRight className="size-4" />
+        Transfers
       </Link>
 
       <Link

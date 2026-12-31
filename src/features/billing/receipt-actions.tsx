@@ -4,11 +4,15 @@ import Link from "next/link";
 import { ArrowLeft, Printer } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
-export function ReceiptActions() {
+export function ReceiptActions({
+  backHref = "/admin/payments",
+}: {
+  backHref?: string;
+}) {
   return (
     <div className="mb-4 flex items-center justify-between gap-2 print:hidden">
       <Link
-        href="/admin/payments"
+        href={backHref}
         className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground"
       >
         <ArrowLeft className="size-4" />

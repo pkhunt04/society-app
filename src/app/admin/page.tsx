@@ -1,51 +1,46 @@
 import { Suspense } from "react";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import { AdminDashboardClient } from "@/features/dashboard/admin-dashboard-client";
+import { getAdminDashboardDetails } from "@/features/dashboard/queries";
+import { normalizeMonthParam } from "@/features/expenses/validation";
 import { requireAdmin } from "@/lib/auth/session";
 
-async function AdminDashboardContent() {
-  const auth = await requireAdmin();
+type Props = {
+  searchParams: Promise<{ month?: string }>;
+};
 
-  return (
-    <div className="mx-auto max-w-4xl space-y-6">
-      <div>
-        <h1 className="text-2xl font-semibold tracking-tight">
-          Admin Dashboard
-        </h1>
-        <p className="text-sm text-muted-foreground">
-          Welcome, {auth.fullName}.
-        </p>
-      </div>
-
-      <Card>
-        <CardHeader>
-          <CardTitle>Overview</CardTitle>
-          <CardDescription>
-            Placeholder dashboard for Phase 2.
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <p className="text-sm text-muted-foreground">
-            Flat management, payments, and expenses will be added in later
-            phases.
-          </p>
-        </CardContent>
-      </Card>
-    </div>
-  );
+function getCurrentMonthKolkata() {
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Kolkata",
+    year: "numeric",
+    month: "2-digit",
+  }).format(new Date());
 }
 
-export default function AdminDashboardPage() {
+async function AdminDashboardContent({ searchParams }: Props) {
+  await requireAdmin();
+  const params = await searchParams;
+  const selectedMonth =
+    normalizeMonthParam(params.month ?? "") ?? getCurrentMonthKolkata();
+
+  const data = await getAdminDashboardDetails(selectedMonth);
+  if (!data) {
+    return (
+      <div className="mx-auto max-w-5xl rounded-md border border-destructive/30 bg-destructive/10 px-4 py-3 text-sm text-destructive">
+        Could not load dashboard totals. Please check that Phase 6 database
+        migrations have been applied.
+      </div>
+    );
+  }
+
+  return <AdminDashboardClient data={data} selectedMonth={selectedMonth} />;
+}
+
+export default function AdminDashboardPage({ searchParams }: Props) {
   return (
     <Suspense
       fallback={<p className="text-sm text-muted-foreground">Loading...</p>}
     >
-      <AdminDashboardContent />
+      <AdminDashboardContent searchParams={searchParams} />
     </Suspense>
   );
 }

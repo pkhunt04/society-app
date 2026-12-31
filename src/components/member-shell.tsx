@@ -2,7 +2,13 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowRightLeft, Home, Receipt } from "lucide-react";
+import {
+  ArrowRightLeft,
+  BarChart3,
+  CreditCard,
+  Home,
+  Receipt,
+} from "lucide-react";
 import { LogoutButton } from "@/features/auth/logout-button";
 
 type MemberShellProps = {
@@ -21,13 +27,13 @@ export function MemberShell({
   const pathname = usePathname();
 
   const tabClass = (active: boolean) =>
-    `flex flex-1 flex-col items-center gap-1 rounded-md px-3 py-1.5 text-xs font-medium ${
+    `flex flex-1 flex-col items-center gap-1 rounded-md px-1.5 py-1.5 text-[11px] font-medium ${
       active ? "text-foreground" : "text-muted-foreground hover:text-foreground"
     }`;
 
   return (
     <div className="flex min-h-screen flex-1 flex-col bg-background text-foreground">
-      <header className="flex items-center justify-between border-b border-border bg-card px-4 py-3">
+      <header className="flex items-center justify-between border-b border-border bg-card px-4 py-3 print:hidden">
         <div className="min-w-0">
           <p className="truncate text-sm font-semibold">
             {flatNumber ? `Flat ${flatNumber}` : "Resident Portal"}
@@ -37,17 +43,35 @@ export function MemberShell({
         <LogoutButton variant="ghost" />
       </header>
 
-      <main className="flex-1 p-4 pb-24 sm:p-6 sm:pb-24">{children}</main>
+      <main className="flex-1 p-4 pb-24 sm:p-6 sm:pb-24 print:p-0">
+        {children}
+      </main>
 
       {/* Mobile-first bottom navigation */}
       <nav
         aria-label="Member navigation"
-        className="fixed inset-x-0 bottom-0 z-10 border-t border-border bg-card px-4 py-2"
+        className="fixed inset-x-0 bottom-0 z-10 border-t border-border bg-card px-2 py-2 print:hidden"
       >
-        <div className="mx-auto flex max-w-md items-center justify-around gap-2">
+        <div className="mx-auto flex max-w-lg items-center justify-around gap-1">
           <Link href="/member" className={tabClass(pathname === "/member")}>
             <Home className="size-4" />
             Home
+          </Link>
+
+          <Link
+            href="/member/payments"
+            className={tabClass(pathname.startsWith("/member/payments"))}
+          >
+            <CreditCard className="size-4" />
+            Payments
+          </Link>
+
+          <Link
+            href="/member/summary"
+            className={tabClass(pathname.startsWith("/member/summary"))}
+          >
+            <BarChart3 className="size-4" />
+            Summary
           </Link>
 
           <Link
@@ -61,7 +85,7 @@ export function MemberShell({
           {isAdmin ? (
             <Link href="/admin" className={tabClass(false)}>
               <ArrowRightLeft className="size-4" />
-              Admin view
+              Admin
             </Link>
           ) : null}
         </div>
