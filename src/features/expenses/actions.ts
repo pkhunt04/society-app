@@ -37,9 +37,13 @@ async function getActor(): Promise<Actor | null> {
 }
 
 function revalidateExpensePaths() {
+  revalidatePath("/admin", "layout");
+  revalidatePath("/member", "layout");
   revalidatePath("/admin/expenses");
   revalidatePath("/admin/other-income");
+  revalidatePath("/admin/notifications");
   revalidatePath("/member/expenses");
+  revalidatePath("/member/notifications");
 }
 
 async function validateAndUploadBill(

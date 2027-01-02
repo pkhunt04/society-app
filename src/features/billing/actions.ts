@@ -29,10 +29,14 @@ async function verifyActiveAdmin(): Promise<{ ok: true } | { ok: false; error: s
 }
 
 function revalidateBillingPaths() {
-  revalidatePath("/admin");
+  revalidatePath("/admin", "layout");
+  revalidatePath("/member", "layout");
   revalidatePath("/admin/settings");
   revalidatePath("/admin/charges");
   revalidatePath("/admin/payments");
+  revalidatePath("/admin/announcements");
+  revalidatePath("/admin/notifications");
+  revalidatePath("/member/notifications");
 }
 
 export async function saveSocietySettingsAction(

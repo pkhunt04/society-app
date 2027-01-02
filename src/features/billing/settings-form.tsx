@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -24,6 +24,9 @@ export function SettingsForm({
 }: {
   settings: SocietySettingsData | null;
 }) {
+  const [notificationsEnabled, setNotificationsEnabled] = useState(
+    settings?.notificationsEnabled ?? false,
+  );
   const [state, formAction, isPending] = useActionState(
     saveSocietySettingsAction,
     initialState,
@@ -110,7 +113,8 @@ export function SettingsForm({
             <input
               type="checkbox"
               name="notificationsEnabled"
-              defaultChecked={settings?.notificationsEnabled ?? false}
+              checked={notificationsEnabled}
+              onChange={(e) => setNotificationsEnabled(e.target.checked)}
               disabled={isPending}
               className="mt-0.5 size-4 accent-primary"
             />
