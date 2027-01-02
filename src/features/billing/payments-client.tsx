@@ -67,7 +67,7 @@ export function PaymentsClient({
   const [paidOn, setPaidOn] = useState(todayKolkata);
   const [method, setMethod] = useState("upi");
   const [referenceNo, setReferenceNo] = useState("");
-  const [requestId, setRequestId] = useState(() => crypto.randomUUID());
+  const [requestId, setRequestId] = useState("");
 
   const [dues, setDues] = useState<DuesPreview | null>(null);
   const [isLoadingDues, startDuesTransition] = useTransition();
@@ -133,6 +133,9 @@ export function PaymentsClient({
     if (!paidOn) {
       setClientError("Enter a valid payment date.");
       return;
+    }
+    if (!requestId) {
+      setRequestId(crypto.randomUUID());
     }
     setConfirmOpen(true);
   }
